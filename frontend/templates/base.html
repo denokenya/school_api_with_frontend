@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}School Management System{% endblock %}</title>
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+                <a href="{% url 'frontend:dashboard' %}" class="logo">📚 School Management</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            <div class="nav-right">
+                <form method="get" action="{% url 'frontend:global_search' %}" class="nav-search">
+                    <input type="search" name="q" placeholder="Search site..." class="form-input search-box">
+                    <button class="btn btn-info">Search</button>
+                </form>
+                <div class="nav-links" id="navLinks">
+                    <a href="{% url 'frontend:dashboard' %}">Dashboard</a>
+                    <a href="{% url 'frontend:teachers_list' %}">Teachers</a>
+                    <a href="{% url 'frontend:courses_list' %}">Courses</a>
+                    <a href="{% url 'frontend:students_list' %}">Students</a>
+                    <a href="{% url 'frontend:enrollments_list' %}">Enrollments</a>
+                    <a href="{% url 'frontend:reports_dashboard' %}">📊 Reports</a>
+                    <a href="/api/docs/">API Docs</a>
+                    <a href="{% url 'frontend:mpesa_payment' %}">Payments</a>
+                    {% if request.user.is_authenticated %}
+                    <a href="{% url 'frontend:logout' %}">Logout</a>
+                    {% else %}
+                    <a href="{% url 'frontend:login' %}">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-inner">
+                <nav class="sidebar-nav">
+                    <a class="sidebar-brand" href="{% url 'frontend:dashboard' %}">📚 School</a>
+
+                    <a href="{% url 'frontend:dashboard' %}" class="nav-item">🏠 Dashboard</a>
+
+                    <div class="menu-group">
+                        <button class="menu-toggle" data-target="resources-menu">
+                            <span class="menu-title">📚 Resources</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <div class="submenu" id="resources-menu">
+                            <a href="{% url 'frontend:teachers_list' %}" class="submenu-item">Teachers</a>
+                            <a href="{% url 'frontend:courses_list' %}" class="submenu-item">Courses</a>
+                            <a href="{% url 'frontend:students_list' %}" class="submenu-item">Students</a>
+                            <a href="{% url 'frontend:enrollments_list' %}" class="submenu-item">Enrollments</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-group">
+                        <button class="menu-toggle" data-target="analytics-menu">
+                            <span class="menu-title">📊 Analytics</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <div class="submenu" id="analytics-menu">
+                            <a href="{% url 'frontend:reports_dashboard' %}" class="submenu-item">Reports</a>
+                            <a href="{% url 'frontend:mpesa_payment' %}" class="submenu-item">Payments</a>
+                        </div>
+                    </div>
+
+                    <div class="menu-group">
+                        <a href="/api/docs/" class="nav-item">⚙️ API Docs</a>
+                    </div>
+
+                    <div class="menu-group" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                        {% if request.user.is_authenticated %}
+                        <a href="{% url 'frontend:logout' %}" class="nav-item">🚪 Logout</a>
+                        {% else %}
+                        <a href="{% url 'frontend:login' %}" class="nav-item">🔐 Login</a>
+                        {% endif %}
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 School Management System. All rights reserved.</p>
+    </footer>
+    {% load static %}
+    <script src="{% static 'js/live-search.js' %}"></script>
+    <script src="{% static 'js/table-filter.js' %}"></script>
+    <script src="{% static 'js/ui.js' %}"></script>
+</body>
+</html>

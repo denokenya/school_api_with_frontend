@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses - School Management System{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap:1rem; flex-wrap: wrap;">
+    <h1 class="page-title" style="margin: 0;">Courses</h1>
+    <input type="text" class="table-filter-input form-input" data-table-id="courses-table" placeholder="Filter table as you type..." style="width: 220px;">
+    <a href="{% url 'frontend:course_create' %}" class="btn btn-success">+ Add Course</a>
+</div>
+
+{% if messages %}
+<div style="margin-bottom: 1rem;">
+    {% for message in messages %}
+    <div style="padding: 1rem; margin-bottom: 0.5rem; background-color: #d4edda; color: #155724; border-radius: 4px; border: 1px solid #c3e6cb;">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if courses %}
+<table id="courses-table">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Teacher</th>
+            <th>Credits</th>
+            <th>Capacity</th>
+            <th>Enrolled</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.code }}</td>
+            <td>{{ course.name }}</td>
+            <td>{{ course.teacher.first_name }} {{ course.teacher.last_name }}</td>
+            <td>{{ course.credits }}</td>
+            <td>{{ course.capacity }}</td>
+            <td>{{ course.enrollments.count }}</td>
+            <td>
+                <a href="{% url 'frontend:course_detail' course.pk %}" class="btn btn-info">View</a>
+                <a href="{% url 'frontend:course_update' course.pk %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'frontend:course_delete' course.pk %}" class="btn" style="background-color: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="no-data">
+    <p>No courses found.</p>
+</div>
+{% endif %}
+{% endblock %}

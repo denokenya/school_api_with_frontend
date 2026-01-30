@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - School Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ teachers_count }}</div>
+        <div class="stat-label">Teachers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ courses_count }}</div>
+        <div class="stat-label">Courses</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ students_count }}</div>
+        <div class="stat-label">Students</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ enrollments_count }}</div>
+        <div class="stat-label">Enrollments</div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <h2>Quick Navigation</h2>
+    <p>Use the navigation menu above or click the links below to manage school resources.</p>
+    <div style="margin-top: 1rem;">
+        <a href="{% url 'frontend:teachers_list' %}" class="btn btn-primary">View Teachers</a>
+        <a href="{% url 'frontend:courses_list' %}" class="btn btn-primary">View Courses</a>
+        <a href="{% url 'frontend:students_list' %}" class="btn btn-primary">View Students</a>
+        <a href="{% url 'frontend:enrollments_list' %}" class="btn btn-primary">View Enrollments</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Payments - School Management System{% endblock %}
+
+{% block content %}
+<div style="max-width:900px; margin:2rem auto;">
+    <h2>Payments</h2>
+    {% if payments %}
+    <table id="payments-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Phone</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Ref</th>
+                <th>Created</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{% if p.user %}{{ p.user.username }}{% else %}-{% endif %}</td>
+                <td>{{ p.phone }}</td>
+                <td>{{ p.amount }}</td>
+                <td>{{ p.get_status_display }}</td>
+                <td>{{ p.checkout_request_id }}</td>
+                <td>{{ p.created_at }}</td>
+                <td><a href="{% url 'frontend:payment_detail' p.id %}">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No payments found.</p>
+    {% endif %}
+</div>
+{% endblock %}

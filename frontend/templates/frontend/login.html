@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - School Management System{% endblock %}
+
+{% block content %}
+<div style="max-width:420px; margin:2rem auto; background:#fff; padding:1.5rem; border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+    <h2 style="margin-top:0;">Sign in</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Username</label>
+        <input type="text" name="username" class="form-input" required>
+        <label>Password</label>
+        <input type="password" name="password" class="form-input" required>
+        <div style="display:flex; gap:.5rem; margin-top:1rem;">
+            <button class="btn btn-primary">Login</button>
+            <a href="{% url 'frontend:dashboard' %}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

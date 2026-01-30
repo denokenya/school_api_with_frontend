@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.code }} - School Management System{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>{{ course.code }} - {{ course.name }}</h1>
+            <div>
+                <a href="{% url 'frontend:course_update' course.pk %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'frontend:course_delete' course.pk %}" class="btn" style="background-color: #e74c3c; color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none;">Delete</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-label">Teacher</div>
+            <div class="info-value">
+                <a href="{% url 'frontend:teacher_detail' course.teacher.pk %}">
+                    {{ course.teacher.first_name }} {{ course.teacher.last_name }}
+                </a>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Credits</div>
+            <div class="info-value">{{ course.credits }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Capacity</div>
+            <div class="info-value">{{ course.capacity }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Available Seats</div>
+            <div class="info-value">{{ available_seats }}</div>
+        </div>
+    </div>
+
+    <div style="margin: 1.5rem 0;">
+        <strong>Description:</strong>
+        <p>{{ course.description }}</p>
+    </div>
+
+    <h2 style="margin-top: 2rem;">Enrolled Students ({{ enrollments.count }}/{{ course.capacity }})</h2>
+    {% if enrollments %}
+    <table style="margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Grade Level</th>
+                <th>Grade</th>
+                <th>Enrollment Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+            <tr>
+                <td>{{ enrollment.student.first_name }} {{ enrollment.student.last_name }}</td>
+                <td>{{ enrollment.student.email }}</td>
+                <td>{{ enrollment.student.grade_level }}</td>
+                <td>{{ enrollment.grade }}</td>
+                <td>{{ enrollment.enrollment_date|date:"M d, Y" }}</td>
+                <td>
+                    <a href="{% url 'frontend:student_detail' enrollment.student.pk %}" class="btn btn-info">View Student</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-data">
+        <p>No students enrolled in this course.</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'frontend:courses_list' %}" class="btn btn-primary">Back to Courses</a>
+    </div>
+</div>
+{% endblock %}

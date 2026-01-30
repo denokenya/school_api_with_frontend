@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - School Management System{% endblock %}
+
+{% block content %}
+<div class="reports-header">
+    <h1 class="page-title">📊 School Reports & Analytics</h1>
+    <button onclick="window.print()" class="btn btn-primary">🖨️ Print Report</button>
+</div>
+
+<!-- Statistics Cards -->
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_teachers }}</div>
+        <div class="stat-label">Total Teachers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_courses }}</div>
+        <div class="stat-label">Total Courses</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_students }}</div>
+        <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ stats.total_enrollments }}</div>
+        <div class="stat-label">Total Enrollments</div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="charts-container">
+    <!-- Enrollments by Course -->
+    <div class="chart-box">
+        <h2>Enrollments by Course</h2>
+        <img src="data:image/png;base64,{{ enrollment_chart }}" alt="Enrollments Chart" class="chart-image">
+    </div>
+
+    <!-- Students Per Course -->
+    <div class="chart-box">
+        <h2>Students Per Course (Top 10)</h2>
+        <img src="data:image/png;base64,{{ students_chart }}" alt="Students Chart" class="chart-image">
+    </div>
+
+    <!-- Courses Per Teacher -->
+    <div class="chart-box">
+        <h2>Courses Per Teacher (Top 10)</h2>
+        <img src="data:image/png;base64,{{ teachers_chart }}" alt="Teachers Chart" class="chart-image">
+    </div>
+
+    <!-- Grade Distribution -->
+    <div class="chart-box">
+        <h2>Grade Distribution</h2>
+        <img src="data:image/png;base64,{{ grades_chart }}" alt="Grades Chart" class="chart-image">
+    </div>
+</div>
+
+<style>
+    @media print {
+        .reports-header button {
+            display: none;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        .chart-box {
+            page-break-inside: avoid;
+        }
+    }
+</style>
+
+{% endblock %}

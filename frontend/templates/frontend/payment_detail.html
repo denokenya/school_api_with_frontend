@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Detail - School Management System{% endblock %}
+
+{% block content %}
+<div style="max-width:720px; margin:2rem auto; background:#fff; padding:1.25rem; border-radius:6px;">
+    <h2>Payment #{{ payment.id }}</h2>
+    <dl>
+        <dt>User</dt><dd>{% if payment.user %}{{ payment.user.username }}{% else %}-{% endif %}</dd>
+        <dt>Phone</dt><dd>{{ payment.phone }}</dd>
+        <dt>Amount</dt><dd>{{ payment.amount }}</dd>
+        <dt>Status</dt><dd>{{ payment.get_status_display }}</dd>
+        <dt>Reference</dt><dd>{{ payment.checkout_request_id }}</dd>
+        <dt>Created</dt><dd>{{ payment.created_at }}</dd>
+    </dl>
+    <a href="{% url 'frontend:payments_list' %}" class="btn">Back</a>
+</div>
+{% endblock %}

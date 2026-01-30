@@ -1,0 +1,37 @@
+Watching for file changes with StatReloader
+[30/Jan/2026 06:30:02] "HEAD / HTTP/1.1" 302 0
+[30/Jan/2026 06:30:41] "GET / HTTP/1.1" 302 0
+[30/Jan/2026 06:30:41] "GET /dashboard/ HTTP/1.1" 200 2908
+[30/Jan/2026 06:30:47] "GET /dashboard/payments/mpesa/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+[30/Jan/2026 06:30:47] "GET /accounts/login/?next=/dashboard/payments/mpesa/ HTTP/1.1" 404 2850
+/Users/dennismuteti/school_api/school_api/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+January 30, 2026 - 06:30:01
+Django version 4.2, using settings 'school_api.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+Watching for file changes with StatReloader
+/Users/dennismuteti/school_api/school_api/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+January 30, 2026 - 06:31:42
+Django version 4.2, using settings 'school_api.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+Watching for file changes with StatReloader
+Not Found: /accounts/login/
+[30/Jan/2026 06:32:51] "GET /accounts/login/?next=/dashboard/payments/mpesa/ HTTP/1.1" 404 2850
+Not Found: /accounts/login/
+[30/Jan/2026 06:32:53] "GET /accounts/login/?next=/dashboard/payments/mpesa/ HTTP/1.1" 404 2850
+[30/Jan/2026 06:32:59] "GET /dashboard/ HTTP/1.1" 200 2908
+[30/Jan/2026 06:33:02] "GET /dashboard/accounts/login/ HTTP/1.1" 200 2524
+[30/Jan/2026 06:33:14] "GET /dashboard/payments/mpesa/ HTTP/1.1" 302 0
+[30/Jan/2026 06:33:14] "GET /dashboard/accounts/login/?next=/dashboard/payments/mpesa/ HTTP/1.1" 200 2524
+[30/Jan/2026 06:33:20] "GET /dashboard/payments/mpesa/ HTTP/1.1" 302 0
+[30/Jan/2026 06:33:20] "GET /dashboard/accounts/login/?next=/dashboard/payments/mpesa/ HTTP/1.1" 200 2524

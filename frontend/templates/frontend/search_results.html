@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% load search_extras %}
+
+{% block title %}Search Results - School Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Search Results</h1>
+
+{% if not q %}
+<div class="no-data">
+    <p>Please enter a search query.</p>
+</div>
+{% else %}
+<div style="margin-bottom: 1.5rem;">
+    <strong>Query:</strong> "{{ q }}"
+</div>
+
+{% if teachers %}
+<h2>Teachers ({{ teachers|length }})</h2>
+<table>
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Subject</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for t in teachers %}
+        <tr>
+            <td>{% with name=t.first_name|add:' '|add:t.last_name %}{{ name|highlight:q }}{% endwith %}</td>
+            <td>{{ t.email|highlight:q }}</td>
+            <td>{{ t.subject|highlight:q }}</td>
+            <td><a href="{% url 'frontend:teacher_detail' t.pk %}" class="btn btn-info">View</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% if courses %}
+<h2>Courses ({{ courses|length }})</h2>
+<table>
+    <thead>
+        <tr><th>Code</th><th>Name</th><th>Teacher</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for c in courses %}
+        <tr>
+            <td>{{ c.code|highlight:q }}</td>
+            <td>{{ c.name|highlight:q }}</td>
+            <td>{% if c.teacher %}{% with tname=c.teacher.first_name|add:' '|add:c.teacher.last_name %}{{ tname|highlight:q }}{% endwith %}{% else %}-{% endif %}</td>
+            <td><a href="{% url 'frontend:course_detail' c.pk %}" class="btn btn-info">View</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% if students %}
+<h2>Students ({{ students|length }})</h2>
+<table>
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Grade</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{% with sname=s.first_name|add:' '|add:s.last_name %}{{ sname|highlight:q }}{% endwith %}</td>
+            <td>{{ s.email|highlight:q }}</td>
+            <td>{{ s.grade_level|highlight:q }}</td>
+            <td><a href="{% url 'frontend:student_detail' s.pk %}" class="btn btn-info">View</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% if enrollments %}
+<h2>Enrollments ({{ enrollments|length }})</h2>
+<table>
+    <thead>
+        <tr><th>Student</th><th>Course</th><th>Grade</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for e in enrollments %}
+        <tr>
+            <td>{% with estudent=e.student.first_name|add:' '|add:e.student.last_name %}{{ estudent|highlight:q }}{% endwith %}</td>
+            <td>{{ e.course.code|highlight:q }} - {{ e.course.name|highlight:q }}</td>
+            <td>{{ e.grade|highlight:q }}</td>
+            <td><a href="{% url 'frontend:student_detail' e.student.pk %}" class="btn btn-info">View Student</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% if not teachers and not courses and not students and not enrollments %}
+<div class="no-data">
+    <p>No results found for "{{ q }}".</p>
+</div>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}
